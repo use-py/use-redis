@@ -4,10 +4,14 @@ version = "0.1.92"
 description = ""
 authors = ["miclon <jcnd@163.com>"]
 readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
 packages = [{ include = 'use_redis', from = 'src' }]
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.11"
 redis = ">=4.6.0,<6.0.0"
 
 [tool.poetry.group.test.dependencies]
