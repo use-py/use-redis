@@ -7,7 +7,7 @@ readme = "README.md"
 packages = [{ include = 'use_redis', from = 'src' }]
 
 [tool.poetry.dependencies]
-python = "^3.8"
+python = "^3.10"
 redis = ">=4.6.0,<6.0.0"
 
 [tool.poetry.group.test.dependencies]
