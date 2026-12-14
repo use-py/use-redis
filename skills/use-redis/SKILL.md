@@ -7,7 +7,7 @@ description: "当需要用 use-redis 操作 Redis 的 key-value、Set、List、H
 
 # use-redis
 
-基准版本：**use-redis 0.2.0**（tag `0.2.0`，对应 2026-12-11 的 `main`，源码基线 commit `c5fb478`）。Python 下限 **3.11**。
+基准版本：**use-redis 0.2.1**（tag `0.2.1`，对应 2026-12-14 的 `main`，源码基线 commit `b5da941`）。Python 下限 **3.11**。
 本文件以仓库 `src/`、`pyproject.toml`、README 和 `tests/` 为准。库只封装同步 `redis.Redis`；没有异步 API、连接池封装、ORM、序列化器或 FastAPI 集成。
 
 ## When to use / When not to use
@@ -31,10 +31,10 @@ description: "当需要用 use-redis 操作 Redis 的 key-value、Set、List、H
 
 ```bash
 # shell：use-redis 没有 extras
-python -m pip install "use-redis==0.2.0"
+python -m pip install "use-redis==0.2.1"
 ```
 
-预期：`pip show use-redis` 显示 `0.2.0`；`python -c "import use_redis; print(use_redis.useRedis)"` 能正常导入。
+预期：`pip show use-redis` 显示 `0.2.1`；`python -c "import use_redis; print(use_redis.useRedis)"` 能正常导入。
 
 | 依赖 | 版本 | 用途 |
 | --- | --- | --- |
@@ -321,7 +321,7 @@ uv pip install --python /tmp/use-redis-skill-venv/bin/python -e . pytest pytest-
 /tmp/use-redis-skill-venv/bin/python check_public_api.py
 ```
 
-验证发布版时，把 `-e .` 换成 `"use-redis==0.2.0"`。预期版本输出 `0.2.0`，公开 API 输出 `public API OK: 8 names`。
+验证发布版时，把 `-e .` 换成 `"use-redis==0.2.1"`。预期版本输出 `0.2.1`，公开 API 输出 `public API OK: 8 names`。
 
 ```python
 # file: check_public_api.py
@@ -351,7 +351,7 @@ REQUIRED = [
 missing = [name for name in REQUIRED if not hasattr(use_redis, name)]
 assert not missing, f"missing: {missing}"
 assert set(use_redis.__all__) == set(REQUIRED)
-assert importlib.metadata.version("use-redis") == "0.2.0"
+assert importlib.metadata.version("use-redis") == "0.2.1"
 
 set_store = useRedisSet("demo:set")
 list_store = useRedisList("demo:list", db=1)
@@ -396,7 +396,7 @@ print(f"public API OK: {len(REQUIRED)} names")
 
 ## Version & compatibility
 
-- **基准**：`use-redis 0.2.0`，tag 和 main 源码基线 commit `c5fb478`（2026-12-11）；MIT。
+- **基准**：`use-redis 0.2.1`，tag 和 main 源码基线 commit `b5da941`（2026-12-14）；MIT。
 - **Python 边界**：`>=3.11,<4.0`；classifiers 和 CI 只声明/覆盖 3.11、3.12。
 - **client 边界**：`redis>=4.6.0,<6.0.0`；本文件基线在隔离环境使用 `redis 5.3.1`。源码使用 `XAUTOCLAIM`，Redis 服务端需支持该命令。
 - **同步 API**：只封装 `redis.Redis`；没有 async client、连接池选择或 `from_url` 入口。
