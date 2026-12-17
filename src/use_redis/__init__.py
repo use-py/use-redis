@@ -1,3 +1,10 @@
+from importlib.metadata import PackageNotFoundError, version as _version
+
+try:
+    __version__ = _version("use-redis")
+except PackageNotFoundError:
+    __version__ = "0.0.0"
+
 from .store import RedisStore as useRedis
 from .stream import RedisStreamMessage
 from .stream import RedisStreamStore as useRedisStream
